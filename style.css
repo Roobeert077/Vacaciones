@@ -1,0 +1,82 @@
+* { box-sizing: border-box; }
+
+body{
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Fondo con tu imagen local */
+.fondo{
+  position: fixed;
+  inset: 0;
+  background-image: url("beautiful-tropical-beach-sea.jpg");
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.75);
+  z-index: -2;
+}
+
+/* Capa oscura para que se lea bien */
+.fondo::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: -1;
+}
+
+.caja{
+  width: min(900px, 92%);
+  background: rgba(0,0,0,0.45);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 18px;
+  padding: 24px;
+  text-align: center;
+}
+
+h1{
+  margin: 0 0 8px 0;
+  font-size: 36px;
+}
+
+.contador{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.bloque{
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 14px;
+  padding: 14px 10px;
+}
+
+.num{
+  font-size: 40px;
+  font-weight: bold;
+}
+
+.txt{
+  margin-top: 6px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  opacity: 0.9;
+}
+
+.estado{
+  margin-top: 16px;
+  opacity: 0.95;
+}
+
+@media (max-width: 650px){
+  .contador{
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
