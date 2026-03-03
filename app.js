@@ -4,29 +4,33 @@ const minutosEl = document.getElementById("minutos");
 const segundosEl = document.getElementById("segundos");
 const estadoEl = document.getElementById("estado");
 
-function pad(n) {
+function pad(n){
   return String(n).padStart(2, "0");
 }
 
-// Vacaciones: 1 de junio (si ya pasó este año, usa el siguiente)
-function getFechaVacaciones() {
+// Vacaciones: 27 de julio
+function obtenerFechaVacaciones(){
   const ahora = new Date();
   let year = ahora.getFullYear();
 
-  let objetivo = new Date(year, 5, 1, 0, 0, 0); // mes 5 = junio
-  if (objetivo <= ahora) {
-    objetivo = new Date(year + 1, 5, 1, 0, 0, 0);
+  // Mes 6 = julio (los meses empiezan en 0)
+  let fecha = new Date(year, 6, 27, 0, 0, 0);
+
+  // Si ya pasó este año, usar el siguiente
+  if (fecha <= ahora){
+    fecha = new Date(year + 1, 6, 27, 0, 0, 0);
   }
-  return objetivo;
+
+  return fecha;
 }
 
-const objetivo = getFechaVacaciones();
+const objetivo = obtenerFechaVacaciones();
 
-function actualizar() {
+function actualizarContador(){
   const ahora = new Date();
-  const diff = objetivo - ahora;
+  const diferencia = objetivo - ahora;
 
-  if (diff <= 0) {
+  if (diferencia <= 0){
     diasEl.textContent = "00";
     horasEl.textContent = "00";
     minutosEl.textContent = "00";
@@ -35,19 +39,18 @@ function actualizar() {
     return;
   }
 
-  const totalSeg = Math.floor(diff / 1000);
-  const dias = Math.floor(totalSeg / 86400);
-  const horas = Math.floor((totalSeg % 86400) / 3600);
-  const minutos = Math.floor((totalSeg % 3600) / 60);
-  const segundos = totalSeg % 60;
+  const totalSegundos = Math.floor(diferencia / 1000);
+
+  const dias = Math.floor(totalSegundos / 86400);
+  const horas = Math.floor((totalSegundos % 86400) / 3600);
+  const minutos = Math.floor((totalSegundos % 3600) / 60);
+  const segundos = totalSegundos % 60;
 
   diasEl.textContent = pad(dias);
   horasEl.textContent = pad(horas);
   minutosEl.textContent = pad(minutos);
   segundosEl.textContent = pad(segundos);
-
-  estadoEl.textContent = "Contando hasta el 1 de junio...";
 }
 
-actualizar();
-setInterval(actualizar, 1000);
+actualizarContador();
+setInterval(actualizarContador, 1000);
